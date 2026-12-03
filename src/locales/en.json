@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "title": "Versalo: Sell in 30 languages by Friday",
+    "description": "Translate your Shopify store into 30 languages in one click with Versalo. Launch localized storefronts, checkout, and multilingual SEO from $19/month.",
+    "ogTitle": "Versalo: Sell in 30 languages by Friday",
+    "ogDescription": "One-click Shopify translation into 30 languages. Built for store owners ready to sell globally. Starter plan is $19/month."
+  },
+  "nav": {
+    "benefits": "Benefits",
+    "pricing": "Pricing",
+    "cta": "Start free trial"
+  },
+  "hero": {
+    "eyebrow": "Shopify Store Translation",
+    "headline": "Sell in 30 languages by Friday",
+    "subheadline": "Versalo translates your Shopify products, collections, menus, and checkout into 30 languages in one click. Go live without touching your theme code.",
+    "primaryCta": "Start free trial",
+    "secondaryCta": "Starter plan, $19/month",
+    "metaText": "14-day free trial. Works with Shopify Markets. Setup takes 5 minutes."
+  },
+  "benefits": {
+    "kicker": "How it works",
+    "heading": "Everything you need to sell internationally",
+    "items": [
+      {
+        "number": "01",
+        "title": "One-click catalog sync",
+        "description": "Connect your Shopify store and translate product titles, descriptions, collections, and checkout copy. New inventory syncs automatically."
+      },
+      {
+        "number": "02",
+        "title": "Built-in multilingual SEO",
+        "description": "Versalo generates localized URLs, translated meta tags, image alt text, and clean hreflang tags so local shoppers find you on Google."
+      },
+      {
+        "number": "03",
+        "title": "Zero theme changes",
+        "description": "Runs cleanly with Shopify Markets and any Online Store 2.0 theme. No Liquid edits, no duplicated stores, and no impact on store speed."
+      }
+    ]
+  },
+  "pricing": {
+    "kicker": "Pricing",
+    "heading": "Simple pricing for growing stores",
+    "plan": {
+      "name": "Starter",
+      "price": "$19/month",
+      "summary": "Translate your storefront and launch your first international markets this week.",
+      "features": [
+        "Up to 30 translated languages",
+        "10,000 translated words included",
+        "Automatic product and collection sync",
+        "Localized URLs, meta tags, and hreflang",
+        "14-day free trial, cancel anytime"
+      ],
+      "ctaLabel": "Start free trial"
+    }
+  },
+  "signup": {
+    "kicker": "Get started",
+    "heading": "Start your 14-day free trial",
+    "subheading": "Enter your name and store email to get your Shopify install link.",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Alex Rivera",
+    "nameError": "Please enter your name.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "alex@yourstore.com",
+    "emailError": "Please enter a valid email address.",
+    "submitLabel": "Start free trial",
+    "successMessage": "You are all set. Check your inbox for your Versalo Starter install link."
+  },
+  "footer": {
+    "brand": "Versalo",
+    "tagline": "One-click translation for Shopify stores. Starter plan $19/month."
+  },
+  "preview": {
+    "code": "EN",
+    "localePath": "yourstore.com/en-us",
+    "title": "Classic Leather Backpack",
+    "subtitle": "Handcrafted leather, free shipping",
+    "price": "$139.00"
+  }
+}

@@ -63,24 +63,20 @@ const structuredData = {
 
 <style is:global>
   :root {
-    --bg: #f8faf8;
+    --bg: #ffffff;
+    --bg-subtle: #f8fafc;
     --surface: #ffffff;
-    --surface-muted: #f0f5f2;
-    --ink: #0f1f18;
-    --ink-muted: #3d5248;
-    --emerald-950: #052e22;
-    --emerald-800: #065f46;
-    --emerald-700: #047857;
-    --emerald-100: #d1fae5;
-    --amber-100: #fef3c7;
-    --amber-800: #92400e;
-    --border: #d5e2db;
+    --ink: #111827;
+    --ink-muted: #4b5563;
+    --accent: #007a5a;
+    --accent-hover: #006147;
+    --accent-soft: #ecfdf5;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
     --error: #b91c1c;
     --error-bg: #fef2f2;
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --max-w: 1080px;
+    --radius: 8px;
+    --max-w: 1040px;
   }
 
   *,
@@ -91,7 +87,7 @@ const structuredData = {
 
   html {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
+    line-height: 1.55;
     color: var(--ink);
     background-color: var(--bg);
     -webkit-text-size-adjust: 100%;
@@ -135,15 +131,16 @@ const structuredData = {
 
   .section {
     padding-block: 56px;
+    border-top: 1px solid var(--border);
   }
 
-  .section-muted {
-    background: var(--surface-muted);
+  .section-subtle {
+    background: var(--bg-subtle);
   }
 
   @media (min-width: 768px) {
     .section {
-      padding-block: 72px;
+      padding-block: 76px;
     }
   }
 
@@ -157,28 +154,29 @@ const structuredData = {
 
   .section-kicker {
     margin: 0 0 8px;
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--emerald-700);
+    letter-spacing: 0.08em;
+    color: var(--accent);
   }
 
   h2 {
     margin: 0;
-    font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+    font-size: clamp(1.5rem, 3vw, 2rem);
     line-height: 1.2;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    font-weight: 700;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 20px;
-    border-radius: var(--radius-sm);
-    font-weight: 700;
-    font-size: 1rem;
+    padding: 11px 18px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.95rem;
     text-decoration: none;
     border: 1px solid transparent;
     cursor: pointer;
@@ -186,22 +184,22 @@ const structuredData = {
   }
 
   .btn-primary {
-    background: var(--emerald-800);
+    background: var(--accent);
     color: #ffffff;
   }
 
   .btn-primary:hover {
-    background: var(--emerald-950);
+    background: var(--accent-hover);
   }
 
-  .btn-secondary {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.28);
+  .btn-outline {
+    background: #ffffff;
+    color: var(--ink);
+    border-color: var(--border-strong);
   }
 
-  .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.16);
+  .btn-outline:hover {
+    border-color: var(--ink);
   }
 
   .btn-full {

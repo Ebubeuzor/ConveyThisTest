@@ -1,14 +1,14 @@
-# Versalo — Shopify Store Translation Landing Page
+# Versalo: Shopify Store Translation Landing Page
 
-One-page marketing site for **Versalo**, built with static **Astro** and strict **TypeScript** for zero framework runtime overhead and fast Mobile PageSpeed scores.
+One-page marketing site for **Versalo**, built with static **Astro**, locale JSON files, and strict **TypeScript** for zero framework runtime overhead and high Mobile PageSpeed scores.
 
 ## Structure
 
 ```text
 src/
 ├── types/landingType.ts     # Shared TypeScript interfaces
-├── data/landingData.ts      # Typed content & localized preview data
-├── layouts/Layout.astro     # Head SEO, Open Graph, JSON-LD, base tokens
+├── locales/                 # Translation & copy files (en, es, fr, de, ja, pt)
+├── layouts/Layout.astro     # Head SEO, Open Graph, JSON-LD, base styles
 ├── components/
 │   ├── Hero.astro           # Headline + interactive language preview
 │   ├── Benefits.astro       # Three core merchant benefits
@@ -20,8 +20,8 @@ scripts/verify.mjs           # Headless Chrome 390px + form + dataLayer checks
 
 ## Key Technical Choices
 
-- **Zero JS framework bundle**: Pure static Astro HTML with inlined CSS (`inlineStylesheets: 'always'`) and system UI fonts—no render-blocking stylesheets or webfont downloads.
-- **Typed components & data**: Content and component contracts live in `src/types/landingType.ts` and `src/data/landingData.ts`, making live copy or layout changes straightforward.
+- **Zero JS framework bundle**: Pure static Astro HTML with inlined CSS (`inlineStylesheets: 'always'`) and system UI fonts, avoiding render-blocking stylesheets or webfont downloads.
+- **Locale-driven copy**: Page copy and localized storefront previews live in `src/locales/*.json` with typed contracts in `src/types/landingType.ts`.
 - **Marketing & SEO hygiene**: Includes `<title>`, `<meta name="description">`, canonical URL, Open Graph (`og:title`, `og:description`, `og:image`), `SoftwareApplication` JSON-LD, URL UTM parameter capture into hidden inputs, and exact `window.dataLayer.push({event: "generate_lead", plan: "starter"})` on valid submission.
 
 ## Commands
@@ -38,4 +38,4 @@ npm test         # Run headless Chrome checks against dist/
 Set `SITE_URL` in your hosting environment (or update `site` in `astro.config.mjs`) to your production domain so `canonical`, `og:url`, and `og:image` point to your live URL:
 
 - **Cloudflare Pages / Netlify / Vercel**: Build command `npm run build`, output directory `dist`.
-- **GitHub Pages**: Push to `main` with the included `.github/workflows/deploy.yml` workflow enabled.
+- **GitHub Pages**: Push to `main` with `.github/workflows/deploy.yml` enabled.

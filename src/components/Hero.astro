@@ -3,7 +3,7 @@ import type { HeroProps } from '../types/landingType';
 
 type Props = HeroProps;
 
-const { eyebrow, headline, subheadline, metaText, previews } = Astro.props;
+const { eyebrow, headline, subheadline, primaryCta, secondaryCta, metaText, previews } = Astro.props;
 const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
 ---
 
@@ -14,33 +14,33 @@ const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
       <h1>{headline}</h1>
       <p class="hero-sub">{subheadline}</p>
       <div class="hero-actions">
-        <a href="#signup" class="btn btn-hero-primary">Start your free trial</a>
-        <a href="#pricing" class="btn btn-secondary">See Starter plan ($19/mo)</a>
+        <a href="#signup" class="btn btn-primary">{primaryCta}</a>
+        <a href="#pricing" class="btn btn-outline">{secondaryCta}</a>
       </div>
       <p class="hero-meta">{metaText}</p>
     </div>
 
-    <aside class="hero-preview" aria-label="Interactive storefront translation preview">
+    <aside class="hero-preview" aria-label="Storefront translation preview">
       <div class="preview-card" data-previews={JSON.stringify(previews)}>
         <div class="preview-bar">
           <span id="preview-domain" class="preview-domain">{defaultPreview.localePath}</span>
-          <span class="preview-pill">30 languages active</span>
+          <span class="preview-status">30 languages</span>
         </div>
 
         <div class="preview-product">
           <div class="preview-thumb" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-              <rect width="48" height="48" rx="10" fill="#D1FAE5" />
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+              <rect width="44" height="44" rx="8" fill="#F3F4F6" />
               <path
-                d="M16 19C16 14.5817 19.5817 11 24 11C28.4183 11 32 14.5817 32 19H35L36.5 36H11.5L13 19H16Z"
-                stroke="#065F46"
-                stroke-width="2.2"
+                d="M15 17C15 13.134 18.134 10 22 10C25.866 10 29 13.134 29 17H32L33.5 33H10.5L12 17H15Z"
+                stroke="#374151"
+                stroke-width="1.8"
                 stroke-linejoin="round"
               />
               <path
-                d="M19.5 19V18.5C19.5 16.0147 21.5147 14 24 14C26.4853 14 28.5 16.0147 28.5 18.5V19"
-                stroke="#065F46"
-                stroke-width="2.2"
+                d="M18 17V16.5C18 14.2909 19.7909 12.5 22 12.5C24.2091 12.5 26 14.2909 26 16.5V17"
+                stroke="#374151"
+                stroke-width="1.8"
                 stroke-linecap="round"
               />
             </svg>
@@ -65,7 +65,7 @@ const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
               </button>
             ))
           }
-          <span class="lang-more">+24</span>
+          <span class="lang-more">+24 more</span>
         </div>
       </div>
     </aside>
@@ -109,8 +109,7 @@ const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
 
 <style>
   .hero {
-    background: linear-gradient(160deg, var(--emerald-950) 0%, #093d2d 100%);
-    color: #ffffff;
+    background: var(--bg);
     padding-block: 48px 56px;
   }
 
@@ -123,72 +122,60 @@ const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
 
   @media (min-width: 860px) {
     .hero {
-      padding-block: 72px 80px;
+      padding-block: 72px 84px;
     }
 
     .hero-grid {
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
+      gap: 48px;
     }
   }
 
   .eyebrow {
-    display: inline-block;
-    margin: 0 0 14px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: rgba(52, 211, 153, 0.16);
-    border: 1px solid rgba(52, 211, 153, 0.35);
-    color: #a7f3d0;
+    margin: 0 0 12px;
     font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
 
   h1 {
     margin: 0 0 16px;
-    font-size: clamp(2rem, 5vw, 3.125rem);
+    font-size: clamp(2rem, 4.8vw, 3rem);
     line-height: 1.1;
     letter-spacing: -0.03em;
     font-weight: 800;
+    color: var(--ink);
   }
 
   .hero-sub {
     margin: 0 0 24px;
     font-size: 1.0625rem;
     line-height: 1.6;
-    color: #d9ece4;
-    max-width: 54ch;
+    color: var(--ink-muted);
+    max-width: 52ch;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 16px;
-  }
-
-  .btn-hero-primary {
-    background: #34d399;
-    color: #04241a;
-  }
-
-  .btn-hero-primary:hover {
-    background: #6ee7b7;
   }
 
   .hero-meta {
     margin: 0;
     font-size: 0.875rem;
-    color: #b7d7ca;
+    color: var(--ink-muted);
   }
 
   .preview-card {
-    background: #ffffff;
-    color: var(--ink);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(17, 24, 39, 0.05);
   }
 
   .preview-bar {
@@ -196,7 +183,7 @@ const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-bottom: 14px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
     margin-bottom: 16px;
     font-size: 0.8125rem;
@@ -210,12 +197,9 @@ const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
     white-space: nowrap;
   }
 
-  .preview-pill {
-    background: var(--emerald-100);
-    color: var(--emerald-950);
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
+  .preview-status {
+    color: var(--accent);
+    font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -224,7 +208,7 @@ const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
 
   .preview-thumb {
@@ -235,6 +219,7 @@ const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
     margin: 0 0 2px;
     font-weight: 700;
     font-size: 1rem;
+    color: var(--ink);
   }
 
   .preview-desc {
@@ -245,39 +230,45 @@ const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
 
   .preview-price {
     margin: 0;
-    font-weight: 800;
-    color: var(--emerald-800);
+    font-weight: 700;
+    color: var(--ink);
   }
 
   .preview-langs {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
-  }
-
-  .lang-btn,
-  .lang-more {
-    font-family: inherit;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 6px;
-    border: 1px solid transparent;
-    background: var(--surface-muted);
-    color: var(--ink-muted);
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
   }
 
   .lang-btn {
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--ink-muted);
     cursor: pointer;
   }
 
   .lang-btn:hover {
-    border-color: var(--emerald-700);
+    border-color: var(--ink);
     color: var(--ink);
   }
 
   .lang-btn.lang-active {
-    background: var(--emerald-800);
+    background: var(--ink);
+    border-color: var(--ink);
     color: #ffffff;
+  }
+
+  .lang-more {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin-left: 4px;
   }
 </style>

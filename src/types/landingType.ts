@@ -15,13 +15,12 @@ export interface LanguagePreview {
 }
 
 export interface BenefitItem {
-  id: 'sync' | 'seo' | 'theme';
+  number: string;
   title: string;
   description: string;
 }
 
 export interface PricingPlan {
-  badge: string;
   name: string;
   price: string;
   summary: string;
@@ -33,6 +32,8 @@ export interface HeroProps {
   eyebrow: string;
   headline: string;
   subheadline: string;
+  primaryCta: string;
+  secondaryCta: string;
   metaText: string;
   previews: LanguagePreview[];
 }
@@ -53,4 +54,12 @@ export interface SignupFormProps {
   kicker: string;
   heading: string;
   subheading: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  nameError: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  emailError: string;
+  submitLabel: string;
+  successMessage: string;
 }
