@@ -1,4 +1,78 @@
 {
+  "meta": {
+    "title": "Versalo: Bis Freitag in 30 Sprachen verkaufen",
+    "description": "Übersetzen Sie Ihren Shopify-Shop mit einem Klick in 30 Sprachen. Lokalisierte Storefronts und mehrsprachiges SEO ab 19 $/Monat.",
+    "ogTitle": "Versalo: Bis Freitag in 30 Sprachen verkaufen",
+    "ogDescription": "Shopify-Übersetzung mit einem Klick in 30 Sprachen. Starter-Tarif für 19 $/Monat."
+  },
+  "nav": {
+    "benefits": "Vorteile",
+    "pricing": "Preise",
+    "cta": "Kostenlos testen"
+  },
+  "hero": {
+    "eyebrow": "Shopify-Shop-Übersetzung",
+    "headline": "Bis Freitag in 30 Sprachen verkaufen",
+    "subheadline": "Versalo übersetzt Ihre Shopify-Produkte, Kollektionen, Menüs und den Checkout mit einem Klick in 30 Sprachen, ohne Ihren Theme-Code anzufassen.",
+    "primaryCta": "Kostenlos testen",
+    "secondaryCta": "Starter-Tarif, 19 $/Monat",
+    "metaText": "14 Tage kostenlos testen. Kompatibel mit Shopify Markets. Einrichtung in 5 Minuten."
+  },
+  "benefits": {
+    "kicker": "So funktioniert es",
+    "heading": "Alles für den internationalen Verkauf",
+    "items": [
+      {
+        "number": "01",
+        "title": "Katalog-Sync mit einem Klick",
+        "description": "Verbinden Sie Ihren Shopify-Shop und übersetzen Sie Produkttitel, Beschreibungen, Kollektionen und Checkout. Neue Artikel werden automatisch synchronisiert."
+      },
+      {
+        "number": "02",
+        "title": "Mehrsprachiges SEO inklusive",
+        "description": "Versalo erstellt lokalisierte URLs, übersetzte Meta-Tags, Alt-Texte und saubere hreflang-Tags für lokale Suchanfragen."
+      },
+      {
+        "number": "03",
+        "title": "Keine Theme-Änderungen",
+        "description": "Funktioniert nativ mit Shopify Markets und jedem Online-Store-2.0-Theme ohne Liquid-Bearbeitung oder doppelte Shops."
+      }
+    ]
+  },
+  "pricing": {
+    "kicker": "Preise",
+    "heading": "Einfache Preise für wachsende Shops",
+    "plan": {
+      "name": "Starter",
+      "price": "19 $/Monat",
+      "summary": "Übersetzen Sie Ihren Shop und starten Sie diese Woche in neuen Märkten.",
+      "features": [
+        "Bis zu 30 übersetzte Sprachen",
+        "10.000 übersetzte Wörter inklusive",
+        "Automatischer Produkt- und Kollektions-Sync",
+        "Lokalisierte URLs, Meta-Tags und hreflang",
+        "14 Tage kostenlos testen, jederzeit kündbar"
+      ],
+      "ctaLabel": "Kostenlos testen"
+    }
+  },
+  "signup": {
+    "kicker": "Jetzt starten",
+    "heading": "14-tägige kostenlose Testphase starten",
+    "subheading": "Geben Sie Ihren Namen und Ihre Shop-E-Mail ein, um Ihren Shopify-Installationslink zu erhalten.",
+    "nameLabel": "Vollständiger Name",
+    "namePlaceholder": "Alex Rivera",
+    "nameError": "Bitte geben Sie Ihren Namen ein.",
+    "emailLabel": "E-Mail-Adresse",
+    "emailPlaceholder": "alex@ihrshop.de",
+    "emailError": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "submitLabel": "Kostenlos testen",
+    "successMessage": "Geschafft. Prüfen Sie Ihr Postfach für den Versalo-Starter-Link."
+  },
+  "footer": {
+    "brand": "Versalo",
+    "tagline": "Ein-Klick-Übersetzung für Shopify-Shops. Starter-Tarif 19 $/Monat."
+  },
   "preview": {
     "code": "DE",
     "localePath": "yourstore.com/de-de",

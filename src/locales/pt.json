@@ -1,4 +1,78 @@
 {
+  "meta": {
+    "title": "Versalo: Venda em 30 idiomas até sexta-feira",
+    "description": "Traduza sua loja Shopify para 30 idiomas com um clique usando o Versalo. Lojas localizadas e SEO multilíngue a partir de $19/mês.",
+    "ogTitle": "Versalo: Venda em 30 idiomas até sexta-feira",
+    "ogDescription": "Tradução Shopify em um clique para 30 idiomas. Plano Starter por $19/mês."
+  },
+  "nav": {
+    "benefits": "Benefícios",
+    "pricing": "Preços",
+    "cta": "Teste grátis"
+  },
+  "hero": {
+    "eyebrow": "Tradução para lojas Shopify",
+    "headline": "Venda em 30 idiomas até sexta-feira",
+    "subheadline": "O Versalo traduz produtos, coleções, menus e checkout da sua loja Shopify para 30 idiomas com um clique, sem mexer no código do tema.",
+    "primaryCta": "Teste grátis",
+    "secondaryCta": "Plano Starter, $19/mês",
+    "metaText": "Teste grátis de 14 dias. Funciona com Shopify Markets. Configuração em 5 minutos."
+  },
+  "benefits": {
+    "kicker": "Como funciona",
+    "heading": "Tudo o que você precisa para vender no exterior",
+    "items": [
+      {
+        "number": "01",
+        "title": "Sincronização em um clique",
+        "description": "Conecte sua loja Shopify e traduza títulos, descrições, coleções e checkout. Novos produtos são sincronizados automaticamente."
+      },
+      {
+        "number": "02",
+        "title": "SEO multilíngue integrado",
+        "description": "O Versalo cria URLs localizadas, meta tags traduzidas, texto alternativo e tags hreflang limpas para atrair buscas locais."
+      },
+      {
+        "number": "03",
+        "title": "Zero alterações no tema",
+        "description": "Funciona nativamente com Shopify Markets e qualquer tema Online Store 2.0, sem editar Liquid nem duplicar lojas."
+      }
+    ]
+  },
+  "pricing": {
+    "kicker": "Preços",
+    "heading": "Preço simples para lojas em crescimento",
+    "plan": {
+      "name": "Starter",
+      "price": "$19/mês",
+      "summary": "Traduza seu catálogo e lance seus primeiros mercados internacionais esta semana.",
+      "features": [
+        "Até 30 idiomas traduzidos",
+        "10.000 palavras traduzidas incluídas",
+        "Sincronização automática de produtos e coleções",
+        "URLs localizadas, meta tags e hreflang",
+        "Teste grátis de 14 dias, cancele quando quiser"
+      ],
+      "ctaLabel": "Teste grátis"
+    }
+  },
+  "signup": {
+    "kicker": "Comece agora",
+    "heading": "Comece seu teste grátis de 14 dias",
+    "subheading": "Informe seu nome e e-mail para receber o link de instalação no Shopify.",
+    "nameLabel": "Nome completo",
+    "namePlaceholder": "Alex Rivera",
+    "nameError": "Por favor, informe seu nome.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "alex@sualoja.com",
+    "emailError": "Por favor, informe um e-mail válido.",
+    "submitLabel": "Teste grátis",
+    "successMessage": "Tudo pronto. Confira sua caixa de entrada para instalar o Versalo Starter."
+  },
+  "footer": {
+    "brand": "Versalo",
+    "tagline": "Tradução em um clique para lojas Shopify. Plano Starter $19/mês."
+  },
   "preview": {
     "code": "PT",
     "localePath": "yourstore.com/pt-br",

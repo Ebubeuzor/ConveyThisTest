@@ -1,4 +1,78 @@
 {
+  "meta": {
+    "title": "Versalo: 金曜日までに30言語で販売開始",
+    "description": "Shopifyストアをワンクリックで30言語に翻訳。ローカライズされたストアフロントと多言語SEOを月額19ドルから。",
+    "ogTitle": "Versalo: 金曜日までに30言語で販売開始",
+    "ogDescription": "Shopifyストアをワンクリックで30言語に翻訳。Starterプランは月額19ドル。"
+  },
+  "nav": {
+    "benefits": "メリット",
+    "pricing": "料金",
+    "cta": "無料トライアル"
+  },
+  "hero": {
+    "eyebrow": "Shopifyストア翻訳",
+    "headline": "金曜日までに30言語で販売開始",
+    "subheadline": "VersaloはShopifyの商品、コレクション、メニュー、チェックアウトをワンクリックで30言語に翻訳します。テーマコードの編集は不要です。",
+    "primaryCta": "無料トライアル",
+    "secondaryCta": "Starterプラン 月額19ドル",
+    "metaText": "14日間無料トライアル。Shopify Markets対応。セットアップは5分。"
+  },
+  "benefits": {
+    "kicker": "仕組み",
+    "heading": "越境ECを始めるために必要なすべて",
+    "items": [
+      {
+        "number": "01",
+        "title": "ワンクリックで商品同期",
+        "description": "Shopifyストアを接続するだけで商品名、説明文、コレクション、決済画面を翻訳。新商品も自動同期されます。"
+      },
+      {
+        "number": "02",
+        "title": "多言語SEOを標準装備",
+        "description": "ローカライズされたURL、翻訳済みメタタグ、alt属性、hreflangタグを自動生成し、現地の検索流入を増やします。"
+      },
+      {
+        "number": "03",
+        "title": "テーマを壊さず導入",
+        "description": "Shopify MarketsとOnline Store 2.0テーマにそのまま対応。Liquidの編集やストアの複製は不要です。"
+      }
+    ]
+  },
+  "pricing": {
+    "kicker": "料金",
+    "heading": "成長中のストア向けのシンプルな料金",
+    "plan": {
+      "name": "Starter",
+      "price": "月額19ドル",
+      "summary": "今週中にストアを翻訳して海外マーケットへ展開できます。",
+      "features": [
+        "最大30言語の翻訳に対応",
+        "10,000語までの翻訳を含む",
+        "商品・コレクションの自動同期",
+        "ローカライズURL、メタタグ、hreflang対応",
+        "14日間無料トライアル、いつでも解約可能"
+      ],
+      "ctaLabel": "無料トライアル"
+    }
+  },
+  "signup": {
+    "kicker": "はじめる",
+    "heading": "14日間の無料トライアルを開始",
+    "subheading": "お名前とメールアドレスを入力すると、Shopifyインストールリンクをお送りします。",
+    "nameLabel": "お名前",
+    "namePlaceholder": "Alex Rivera",
+    "nameError": "お名前を入力してください。",
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "alex@yourstore.com",
+    "emailError": "有効なメールアドレスを入力してください。",
+    "submitLabel": "無料トライアル",
+    "successMessage": "登録が完了しました。受信トレイでVersalo Starterのリンクをご確認ください。"
+  },
+  "footer": {
+    "brand": "Versalo",
+    "tagline": "Shopifyストア向けワンクリック翻訳。Starterプラン月額19ドル。"
+  },
   "preview": {
     "code": "JA",
     "localePath": "yourstore.com/ja-jp",

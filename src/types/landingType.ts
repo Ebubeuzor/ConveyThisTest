@@ -63,3 +63,53 @@ export interface SignupFormProps {
   submitLabel: string;
   successMessage: string;
 }
+
+export interface LocaleContent {
+  meta: {
+    title: string;
+    description: string;
+    ogTitle: string;
+    ogDescription: string;
+  };
+  nav: {
+    benefits: string;
+    pricing: string;
+    cta: string;
+  };
+  hero: {
+    eyebrow: string;
+    headline: string;
+    subheadline: string;
+    primaryCta: string;
+    secondaryCta: string;
+    metaText: string;
+  };
+  benefits: {
+    kicker: string;
+    heading: string;
+    items: BenefitItem[];
+  };
+  pricing: {
+    kicker: string;
+    heading: string;
+    plan: PricingPlan;
+  };
+  signup: {
+    kicker: string;
+    heading: string;
+    subheading: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    nameError: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    emailError: string;
+    submitLabel: string;
+    successMessage: string;
+  };
+  footer: {
+    brand: string;
+    tagline: string;
+  };
+  preview: LanguagePreview;
+}

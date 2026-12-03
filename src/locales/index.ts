@@ -4,15 +4,21 @@ import fr from './fr.json';
 import de from './de.json';
 import ja from './ja.json';
 import pt from './pt.json';
-import type { LanguagePreview } from '../types/landingType';
+import type { LanguagePreview, LocaleContent } from '../types/landingType';
 
-export const copy = en;
+export const locales = {
+  en,
+  es,
+  fr,
+  de,
+  ja,
+  pt,
+} satisfies Record<string, LocaleContent>;
 
-export const previewLocales: LanguagePreview[] = [
-  en.preview,
-  es.preview,
-  fr.preview,
-  de.preview,
-  ja.preview,
-  pt.preview,
-];
+export type LocaleCode = keyof typeof locales;
+
+export const copy: LocaleContent = locales.en;
+
+export const previewLocales: LanguagePreview[] = Object.values(locales).map(
+  (locale) => locale.preview
+);
