@@ -1,11 +1,7 @@
 ---
-interface Props {
-  title: string;
-  description: string;
-  ogTitle?: string;
-  ogDescription?: string;
-  ogImage?: string;
-}
+import type { LayoutProps } from '../types/landingType';
+
+type Props = LayoutProps;
 
 const {
   title,
@@ -17,6 +13,22 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(ogImage, Astro.site);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Versalo',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, Shopify',
+  description,
+  url: canonicalURL.toString(),
+  offers: {
+    '@type': 'Offer',
+    name: 'Starter',
+    price: '19',
+    priceCurrency: 'USD',
+  },
+};
 ---
 
 <!doctype html>
@@ -41,6 +53,8 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImageURL.toString()} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <slot />
@@ -84,6 +98,12 @@ const ogImageURL = new URL(ogImage, Astro.site);
     scroll-behavior: smooth;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     margin: 0;
     min-height: 100vh;
@@ -111,5 +131,80 @@ const ogImageURL = new URL(ogImage, Astro.site);
     .container {
       padding-inline: 32px;
     }
+  }
+
+  .section {
+    padding-block: 56px;
+  }
+
+  .section-muted {
+    background: var(--surface-muted);
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 72px;
+    }
+  }
+
+  .section-head {
+    margin-bottom: 32px;
+  }
+
+  .section-head.centered {
+    text-align: center;
+  }
+
+  .section-kicker {
+    margin: 0 0 8px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--emerald-700);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--emerald-800);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: var(--emerald-950);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .btn-full {
+    width: 100%;
   }
 </style>

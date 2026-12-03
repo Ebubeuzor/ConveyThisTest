@@ -1,0 +1,283 @@
+---
+import type { HeroProps } from '../types/landingType';
+
+type Props = HeroProps;
+
+const { eyebrow, headline, subheadline, metaText, previews } = Astro.props;
+const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{headline}</h1>
+      <p class="hero-sub">{subheadline}</p>
+      <div class="hero-actions">
+        <a href="#signup" class="btn btn-hero-primary">Start your free trial</a>
+        <a href="#pricing" class="btn btn-secondary">See Starter plan ($19/mo)</a>
+      </div>
+      <p class="hero-meta">{metaText}</p>
+    </div>
+
+    <aside class="hero-preview" aria-label="Interactive storefront translation preview">
+      <div class="preview-card" data-previews={JSON.stringify(previews)}>
+        <div class="preview-bar">
+          <span id="preview-domain" class="preview-domain">{defaultPreview.localePath}</span>
+          <span class="preview-pill">30 languages active</span>
+        </div>
+
+        <div class="preview-product">
+          <div class="preview-thumb" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="10" fill="#D1FAE5" />
+              <path
+                d="M16 19C16 14.5817 19.5817 11 24 11C28.4183 11 32 14.5817 32 19H35L36.5 36H11.5L13 19H16Z"
+                stroke="#065F46"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M19.5 19V18.5C19.5 16.0147 21.5147 14 24 14C26.4853 14 28.5 16.0147 28.5 18.5V19"
+                stroke="#065F46"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="preview-info">
+            <p id="preview-title" class="preview-title">{defaultPreview.title}</p>
+            <p id="preview-subtitle" class="preview-desc">{defaultPreview.subtitle}</p>
+            <p id="preview-price" class="preview-price">{defaultPreview.price}</p>
+          </div>
+        </div>
+
+        <div class="preview-langs" role="group" aria-label="Switch preview language">
+          {
+            previews.map((item) => (
+              <button
+                type="button"
+                class={`lang-btn ${item.code === defaultPreview.code ? 'lang-active' : ''}`}
+                data-lang={item.code}
+                aria-pressed={item.code === defaultPreview.code ? 'true' : 'false'}
+              >
+                {item.code}
+              </button>
+            ))
+          }
+          <span class="lang-more">+24</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var card = document.querySelector('.preview-card');
+      if (!card) return;
+      var raw = card.getAttribute('data-previews');
+      if (!raw) return;
+
+      var previews = JSON.parse(raw);
+      var domainEl = document.getElementById('preview-domain');
+      var titleEl = document.getElementById('preview-title');
+      var subtitleEl = document.getElementById('preview-subtitle');
+      var priceEl = document.getElementById('preview-price');
+      var buttons = card.querySelectorAll('.lang-btn');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var code = btn.getAttribute('data-lang');
+          var match = previews.find(function (p) { return p.code === code; });
+          if (!match) return;
+
+          if (domainEl) domainEl.textContent = match.localePath;
+          if (titleEl) titleEl.textContent = match.title;
+          if (subtitleEl) subtitleEl.textContent = match.subtitle;
+          if (priceEl) priceEl.textContent = match.price;
+
+          buttons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('lang-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+      });
+    })();
+  </script>
+</section>
+
+<style>
+  .hero {
+    background: linear-gradient(160deg, var(--emerald-950) 0%, #093d2d 100%);
+    color: #ffffff;
+    padding-block: 48px 56px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  @media (min-width: 860px) {
+    .hero {
+      padding-block: 72px 80px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+    }
+  }
+
+  .eyebrow {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3.125rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+
+  .hero-sub {
+    margin: 0 0 24px;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: #d9ece4;
+    max-width: 54ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .btn-hero-primary {
+    background: #34d399;
+    color: #04241a;
+  }
+
+  .btn-hero-primary:hover {
+    background: #6ee7b7;
+  }
+
+  .hero-meta {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #b7d7ca;
+  }
+
+  .preview-card {
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+  }
+
+  .preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+    font-size: 0.8125rem;
+  }
+
+  .preview-domain {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--ink-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .preview-pill {
+    background: var(--emerald-100);
+    color: var(--emerald-950);
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .preview-product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .preview-thumb {
+    flex-shrink: 0;
+  }
+
+  .preview-title {
+    margin: 0 0 2px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .preview-desc {
+    margin: 0 0 4px;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .preview-price {
+    margin: 0;
+    font-weight: 800;
+    color: var(--emerald-800);
+  }
+
+  .preview-langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .lang-btn,
+  .lang-more {
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: var(--surface-muted);
+    color: var(--ink-muted);
+  }
+
+  .lang-btn {
+    cursor: pointer;
+  }
+
+  .lang-btn:hover {
+    border-color: var(--emerald-700);
+    color: var(--ink);
+  }
+
+  .lang-btn.lang-active {
+    background: var(--emerald-800);
+    color: #ffffff;
+  }
+</style>

@@ -1,0 +1,233 @@
+---
+import type { SignupFormProps } from '../types/landingType';
+
+type Props = SignupFormProps;
+
+const { kicker, heading, subheading } = Astro.props;
+---
+
+<section id="signup" class="section">
+  <div class="container signup-wrap">
+    <div class="signup-card">
+      <div class="signup-intro">
+        <p class="section-kicker">{kicker}</p>
+        <h2>{heading}</h2>
+        <p>{subheading}</p>
+      </div>
+
+      <form id="signup-form" class="signup-form" novalidate>
+        <input type="hidden" id="utm_source" name="utm_source" value="" />
+        <input type="hidden" id="utm_medium" name="utm_medium" value="" />
+        <input type="hidden" id="utm_campaign" name="utm_campaign" value="" />
+
+        <div class="field-group">
+          <label for="name">Full name</label>
+          <div class="field-control">
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Alex Rivera"
+              aria-describedby="name-error"
+              required
+            />
+            <p id="name-error" class="field-error" role="alert" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Work or store email</label>
+          <div class="field-control">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="alex@yourstore.com"
+              aria-describedby="email-error"
+              required
+            />
+            <p id="email-error" class="field-error" role="alert" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Start free trial</button>
+
+        <div id="signup-success" class="signup-success" role="status" aria-live="polite" hidden>
+          <strong>You're in!</strong> Check your inbox for your Versalo Starter install link.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+
+      var params = new URLSearchParams(window.location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (key) {
+        var el = document.getElementById(key);
+        var val = params.get(key);
+        if (el && val) el.value = val;
+      });
+
+      var form = document.getElementById('signup-form');
+      var nameInput = document.getElementById('name');
+      var emailInput = document.getElementById('email');
+      var nameError = document.getElementById('name-error');
+      var emailError = document.getElementById('email-error');
+      var successBox = document.getElementById('signup-success');
+
+      if (!form || !nameInput || !emailInput || !nameError || !emailError || !successBox) {
+        return;
+      }
+
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function setFieldError(input, errorEl, message) {
+        errorEl.textContent = message;
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.add('input-invalid');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('input-invalid');
+        }
+      }
+
+      nameInput.addEventListener('input', function () {
+        if (nameInput.value.trim() !== '') {
+          setFieldError(nameInput, nameError, '');
+        }
+      });
+
+      emailInput.addEventListener('input', function () {
+        if (emailPattern.test(emailInput.value.trim())) {
+          setFieldError(emailInput, emailError, '');
+        }
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var nameValue = nameInput.value.trim();
+        var emailValue = emailInput.value.trim();
+        var isValid = true;
+
+        if (nameValue === '') {
+          setFieldError(nameInput, nameError, 'Please enter your name.');
+          isValid = false;
+        } else {
+          setFieldError(nameInput, nameError, '');
+        }
+
+        if (emailValue === '' || !emailPattern.test(emailValue)) {
+          setFieldError(emailInput, emailError, 'Please enter a valid email address.');
+          isValid = false;
+        } else {
+          setFieldError(emailInput, emailError, '');
+        }
+
+        if (!isValid) {
+          successBox.hidden = true;
+          if (nameValue === '') {
+            nameInput.focus();
+          } else {
+            emailInput.focus();
+          }
+          return;
+        }
+
+        window.dataLayer.push({event: "generate_lead", plan: "starter"});
+        successBox.hidden = false;
+        form.reset();
+      });
+    })();
+  </script>
+</section>
+
+<style>
+  .signup-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .signup-card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+
+  .signup-intro h2 {
+    margin-bottom: 8px;
+  }
+
+  .signup-intro p:last-child {
+    margin: 0 0 24px;
+    color: var(--ink-muted);
+  }
+
+  .signup-form {
+    display: grid;
+    gap: 18px;
+  }
+
+  .field-group {
+    display: grid;
+    gap: 6px;
+  }
+
+  .field-group label {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .field-control {
+    display: grid;
+    gap: 6px;
+  }
+
+  .field-control input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1.5px solid #b6c9bf;
+    border-radius: var(--radius-sm);
+    outline: none;
+  }
+
+  .field-control input:focus {
+    border-color: var(--emerald-700);
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.16);
+  }
+
+  .field-control input.input-invalid {
+    border-color: var(--error);
+    background: var(--error-bg);
+  }
+
+  .field-error {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--error);
+    min-height: 1.2em;
+  }
+
+  .signup-success {
+    margin-top: 4px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--emerald-100);
+    border: 1px solid #6ee7b7;
+    color: var(--emerald-950);
+    font-size: 0.95rem;
+  }
+</style>
