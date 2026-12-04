@@ -16,7 +16,9 @@
     "subheadline": "VersaloはShopifyの商品、コレクション、メニュー、チェックアウトをワンクリックで30言語に翻訳します。テーマコードの編集は不要です。",
     "primaryCta": "無料トライアル",
     "secondaryCta": "Starterプラン 月額19ドル",
-    "metaText": "14日間無料トライアル。Shopify Markets対応。セットアップは5分。"
+    "metaText": "14日間無料トライアル。Shopify Markets対応。セットアップは5分。",
+    "moreLanguagesLabel": "+24言語",
+    "lessLanguagesLabel": "閉じる"
   },
   "benefits": {
     "kicker": "仕組み",

@@ -4,7 +4,7 @@ import Hero from './Hero.astro';
 import Benefits from './Benefits.astro';
 import Pricing from './Pricing.astro';
 import SignupForm from './SignupForm.astro';
-import { locales, previewLocales, type LocaleCode } from '../locales';
+import { extraLanguages, locales, previewLocales, type LocaleCode } from '../locales';
 
 interface Props {
   lang: LocaleCode;
@@ -95,6 +95,9 @@ const languageOptions = (Object.entries(locales) as [LocaleCode, (typeof locales
       secondaryCta={copy.hero.secondaryCta}
       metaText={copy.hero.metaText}
       previews={previewLocales}
+      extraLanguages={extraLanguages}
+      moreLabel={copy.hero.moreLanguagesLabel}
+      lessLabel={copy.hero.lessLanguagesLabel}
       defaultCode={defaultCode}
     />
 

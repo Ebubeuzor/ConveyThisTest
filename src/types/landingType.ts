@@ -38,6 +38,9 @@ export interface HeroProps {
   secondaryCta: string;
   metaText: string;
   previews: LanguagePreview[];
+  extraLanguages: string[];
+  moreLabel: string;
+  lessLabel: string;
   defaultCode?: string;
 }
 
@@ -86,6 +89,8 @@ export interface LocaleContent {
     primaryCta: string;
     secondaryCta: string;
     metaText: string;
+    moreLanguagesLabel: string;
+    lessLanguagesLabel: string;
   };
   benefits: {
     kicker: string;

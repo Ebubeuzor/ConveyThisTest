@@ -22,3 +22,30 @@ export const copy: LocaleContent = locales.en;
 export const previewLocales: LanguagePreview[] = Object.values(locales).map(
   (locale) => locale.preview
 );
+
+export const extraLanguages: string[] = [
+  'Arabic',
+  'Chinese (Simplified)',
+  'Chinese (Traditional)',
+  'Czech',
+  'Danish',
+  'Dutch',
+  'Finnish',
+  'Greek',
+  'Hebrew',
+  'Hindi',
+  'Hungarian',
+  'Indonesian',
+  'Italian',
+  'Korean',
+  'Malay',
+  'Norwegian',
+  'Polish',
+  'Romanian',
+  'Russian',
+  'Swedish',
+  'Thai',
+  'Turkish',
+  'Ukrainian',
+  'Vietnamese',
+];

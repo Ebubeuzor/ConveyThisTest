@@ -136,12 +136,31 @@ try {
   const switcherOptions = await evalJs(`Array.from(document.querySelectorAll('#lang-switcher option')).map(o => o.textContent.trim())`);
   assert.deepEqual(switcherOptions, ['English', 'Español', 'Français', 'Deutsch', '日本語', 'Português']);
 
-  // Interactive language switcher check
+  // Interactive language switcher + expandable +24 more check
   const switchedDomain = await evalJs(`(() => {
     document.querySelector('[data-lang="JA"]').click();
     return document.getElementById('preview-domain').textContent;
   })()`);
   assert.equal(switchedDomain, 'yourstore.com/ja-jp');
+
+  const moreLangsCheck = await evalJs(`(() => {
+    var btn = document.getElementById('more-langs-btn');
+    var panel = document.getElementById('more-langs-panel');
+    var initiallyHidden = panel.hidden;
+    btn.click();
+    return {
+      initiallyHidden,
+      openAfterClick: !panel.hidden,
+      extraCount: panel.querySelectorAll('.extra-lang').length,
+      btnText: btn.textContent.trim(),
+      overflowAfterOpen: document.documentElement.scrollWidth > window.innerWidth
+    };
+  })()`);
+  assert.equal(moreLangsCheck.initiallyHidden, true);
+  assert.equal(moreLangsCheck.openAfterClick, true);
+  assert.equal(moreLangsCheck.extraCount, 24);
+  assert.equal(moreLangsCheck.btnText, 'Show less');
+  assert.equal(moreLangsCheck.overflowAfterOpen, false);
 
   // Empty submit validation
   const emptyRes = await evalJs(`(() => {

@@ -16,7 +16,9 @@
     "subheadline": "Versalo translates your Shopify products, collections, menus, and checkout into 30 languages in one click. Go live without touching your theme code.",
     "primaryCta": "Start free trial",
     "secondaryCta": "Starter plan, $19/month",
-    "metaText": "14-day free trial. Works with Shopify Markets. Setup takes 5 minutes."
+    "metaText": "14-day free trial. Works with Shopify Markets. Setup takes 5 minutes.",
+    "moreLanguagesLabel": "+24 more",
+    "lessLanguagesLabel": "Show less"
   },
   "benefits": {
     "kicker": "How it works",
