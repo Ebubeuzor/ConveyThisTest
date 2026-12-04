@@ -12,6 +12,7 @@ const {
   metaText,
   previews,
   extraLanguages,
+  previewLabel,
   moreLabel,
   lessLabel,
   defaultCode = 'DE',
@@ -35,7 +36,10 @@ const defaultPreview = previews.find((p) => p.code === defaultCode) ?? previews[
     <aside class="hero-preview" aria-label="Storefront translation preview">
       <div class="preview-card" data-previews={JSON.stringify(previews)}>
         <div class="preview-bar">
-          <span id="preview-domain" class="preview-domain">{defaultPreview.localePath}</span>
+          <span class="preview-domain-wrap">
+            <span class="preview-label">{previewLabel}</span>
+            <span id="preview-domain" class="preview-domain">{defaultPreview.localePath}</span>
+          </span>
           <span class="preview-status">30 languages</span>
         </div>
 
@@ -228,9 +232,24 @@ const defaultPreview = previews.find((p) => p.code === defaultCode) ?? previews[
     font-size: 0.8125rem;
   }
 
+  .preview-domain-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .preview-label {
+    color: var(--ink-muted);
+    font-weight: 600;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
   .preview-domain {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    color: var(--ink-muted);
+    color: var(--ink);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
