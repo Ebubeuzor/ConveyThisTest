@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build
+        env:
+          SITE_URL: https://ebubeuzor.github.io
+          BASE_PATH: /ConveyThisTest
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
