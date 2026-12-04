@@ -34,7 +34,7 @@ const languageOptions = (Object.entries(locales) as [LocaleCode, (typeof locales
   ogImage="/og-image.png"
 >
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a href={homeHref} class="brand" aria-label="Versalo home">
         <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect width="32" height="32" rx="7" fill="#007A5A" />
@@ -156,11 +156,18 @@ const languageOptions = (Object.entries(locales) as [LocaleCode, (typeof locales
   }
 
   .header-inner {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding-block: 14px;
+    padding: 14px 20px;
+  }
+
+  @media (min-width: 640px) {
+    .header-inner {
+      padding-inline: 36px;
+    }
   }
 
   .brand {
