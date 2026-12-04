@@ -75,6 +75,7 @@
   },
   "preview": {
     "code": "PT",
+    "label": "Português",
     "localePath": "yourstore.com/pt-br",
     "title": "Mochila de Couro Clássica",
     "subtitle": "Feita à mão, frete grátis",

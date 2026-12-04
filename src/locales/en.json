@@ -75,6 +75,7 @@
   },
   "preview": {
     "code": "EN",
+    "label": "English",
     "localePath": "yourstore.com/en-us",
     "title": "Classic Leather Backpack",
     "subtitle": "Handcrafted leather, free shipping",

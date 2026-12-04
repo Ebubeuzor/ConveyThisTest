@@ -16,14 +16,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const homeHref = `${base}/`;
 const defaultCode = lang === 'en' ? 'DE' : lang.toUpperCase();
 
-const languageOptions: { code: LocaleCode; label: string; href: string }[] = [
-  { code: 'en', label: 'EN', href: `${base}/` },
-  { code: 'es', label: 'ES', href: `${base}/es/` },
-  { code: 'fr', label: 'FR', href: `${base}/fr/` },
-  { code: 'de', label: 'DE', href: `${base}/de/` },
-  { code: 'ja', label: 'JA', href: `${base}/ja/` },
-  { code: 'pt', label: 'PT', href: `${base}/pt/` },
-];
+const languageOptions = (Object.entries(locales) as [LocaleCode, (typeof locales)[LocaleCode]][]).map(
+  ([code, data]) => ({
+    code,
+    label: data.preview.label,
+    href: code === 'en' ? `${base}/` : `${base}/${code}/`,
+  })
+);
 ---
 
 <Layout
@@ -193,11 +192,12 @@ const languageOptions: { code: LocaleCode; label: string; href: string }[] = [
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 6px 8px;
+    padding: 5px 7px;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     background: #ffffff;
     color: var(--ink-muted);
+    max-width: 118px;
   }
 
   .globe-icon {
@@ -214,6 +214,8 @@ const languageOptions: { code: LocaleCode; label: string; href: string }[] = [
     cursor: pointer;
     padding-right: 2px;
     outline: none;
+    max-width: 100%;
+    text-overflow: ellipsis;
   }
 
   .nav-cta {
@@ -221,10 +223,22 @@ const languageOptions: { code: LocaleCode; label: string; href: string }[] = [
     background: var(--accent);
     color: #ffffff;
     font-weight: 600;
-    font-size: 0.875rem;
-    padding: 8px 13px;
+    font-size: 0.8125rem;
+    padding: 8px 11px;
     border-radius: var(--radius);
     white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .lang-picker {
+      max-width: none;
+      padding: 6px 9px;
+    }
+
+    .nav-cta {
+      font-size: 0.875rem;
+      padding: 8px 14px;
+    }
   }
 
   .nav-cta:hover {

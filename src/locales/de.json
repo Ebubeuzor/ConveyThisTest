@@ -75,6 +75,7 @@
   },
   "preview": {
     "code": "DE",
+    "label": "Deutsch",
     "localePath": "yourstore.com/de-de",
     "title": "Leder-Rucksack Classic",
     "subtitle": "Handgefertigt, kostenloser Versand",

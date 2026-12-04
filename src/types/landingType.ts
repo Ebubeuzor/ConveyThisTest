@@ -9,6 +9,7 @@ export interface LayoutProps {
 
 export interface LanguagePreview {
   code: string;
+  label: string;
   localePath: string;
   title: string;
   subtitle: string;

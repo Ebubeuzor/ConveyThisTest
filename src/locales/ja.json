@@ -75,6 +75,7 @@
   },
   "preview": {
     "code": "JA",
+    "label": "日本語",
     "localePath": "yourstore.com/ja-jp",
     "title": "クラシックレザーリュック",
     "subtitle": "ハンドメイド、送料無料",

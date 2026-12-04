@@ -134,7 +134,7 @@ try {
 
   // Header globe language switcher check
   const switcherOptions = await evalJs(`Array.from(document.querySelectorAll('#lang-switcher option')).map(o => o.textContent.trim())`);
-  assert.deepEqual(switcherOptions, ['EN', 'ES', 'FR', 'DE', 'JA', 'PT']);
+  assert.deepEqual(switcherOptions, ['English', 'Español', 'Français', 'Deutsch', '日本語', 'Português']);
 
   // Interactive language switcher check
   const switchedDomain = await evalJs(`(() => {

@@ -75,6 +75,7 @@
   },
   "preview": {
     "code": "ES",
+    "label": "Español",
     "localePath": "yourstore.com/es-es",
     "title": "Mochila de Cuero Clásica",
     "subtitle": "Hecha a mano, envío gratis",

@@ -61,7 +61,7 @@ const defaultPreview = previews.find((p) => p.code === defaultCode) ?? previews[
                 data-lang={item.code}
                 aria-pressed={item.code === defaultPreview.code ? 'true' : 'false'}
               >
-                {item.code}
+                {item.label}
               </button>
             ))
           }

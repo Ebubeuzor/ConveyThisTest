@@ -75,6 +75,7 @@
   },
   "preview": {
     "code": "FR",
+    "label": "Français",
     "localePath": "yourstore.com/fr-fr",
     "title": "Sac à Dos en Cuir Classique",
     "subtitle": "Fait main, livraison gratuite",
