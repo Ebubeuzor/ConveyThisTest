@@ -1,4 +1,5 @@
 export interface LayoutProps {
+  lang?: string;
   title: string;
   description: string;
   ogTitle?: string;
@@ -36,6 +37,7 @@ export interface HeroProps {
   secondaryCta: string;
   metaText: string;
   previews: LanguagePreview[];
+  defaultCode?: string;
 }
 
 export interface BenefitsProps {

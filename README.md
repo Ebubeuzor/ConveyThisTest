@@ -10,11 +10,14 @@ src/
 ├── locales/                 # Translation & copy files (en, es, fr, de, ja, pt)
 ├── layouts/Layout.astro     # Head SEO, Open Graph, JSON-LD, base styles
 ├── components/
+│   ├── LandingPage.astro    # Shared page layout + header globe language switcher
 │   ├── Hero.astro           # Headline + interactive language preview
 │   ├── Benefits.astro       # Three core merchant benefits
 │   ├── Pricing.astro        # Starter plan ($19/month)
 │   └── SignupForm.astro     # Client validation, UTM capture, dataLayer push
-└── pages/index.astro        # Page composition
+└── pages/
+    ├── index.astro          # Default English landing page (/)
+    └── [lang]/index.astro   # Localized routes (/es/, /fr/, /de/, /ja/, /pt/)
 scripts/verify.mjs           # Headless Chrome 390px + form + dataLayer checks
 ```
 

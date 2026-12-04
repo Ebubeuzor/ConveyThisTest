@@ -130,6 +130,11 @@ try {
   assert.ok(page.pricingText.includes('$19/month'));
   assert.equal(page.utmSource, 'google');
   assert.ok(page.scrollWidth <= page.innerWidth, `Horizontal overflow: ${page.scrollWidth} > ${page.innerWidth}`);
+  assert.ok(fs.existsSync(path.join(distDir, 'es', 'index.html')), 'Missing /es/ localized build');
+
+  // Header globe language switcher check
+  const switcherOptions = await evalJs(`Array.from(document.querySelectorAll('#lang-switcher option')).map(o => o.textContent.trim())`);
+  assert.deepEqual(switcherOptions, ['EN', 'ES', 'FR', 'DE', 'JA', 'PT']);
 
   // Interactive language switcher check
   const switchedDomain = await evalJs(`(() => {

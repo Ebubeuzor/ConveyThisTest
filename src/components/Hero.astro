@@ -3,8 +3,8 @@ import type { HeroProps } from '../types/landingType';
 
 type Props = HeroProps;
 
-const { eyebrow, headline, subheadline, primaryCta, secondaryCta, metaText, previews } = Astro.props;
-const defaultPreview = previews.find((p) => p.code === 'DE') ?? previews[0];
+const { eyebrow, headline, subheadline, primaryCta, secondaryCta, metaText, previews, defaultCode = 'DE' } = Astro.props;
+const defaultPreview = previews.find((p) => p.code === defaultCode) ?? previews[0];
 ---
 
 <section class="hero">

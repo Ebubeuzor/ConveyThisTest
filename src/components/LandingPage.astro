@@ -1,0 +1,261 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import Benefits from './Benefits.astro';
+import Pricing from './Pricing.astro';
+import SignupForm from './SignupForm.astro';
+import { locales, previewLocales, type LocaleCode } from '../locales';
+
+interface Props {
+  lang: LocaleCode;
+}
+
+const { lang } = Astro.props;
+const copy = locales[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const homeHref = `${base}/`;
+const defaultCode = lang === 'en' ? 'DE' : lang.toUpperCase();
+
+const languageOptions: { code: LocaleCode; label: string; href: string }[] = [
+  { code: 'en', label: 'EN', href: `${base}/` },
+  { code: 'es', label: 'ES', href: `${base}/es/` },
+  { code: 'fr', label: 'FR', href: `${base}/fr/` },
+  { code: 'de', label: 'DE', href: `${base}/de/` },
+  { code: 'ja', label: 'JA', href: `${base}/ja/` },
+  { code: 'pt', label: 'PT', href: `${base}/pt/` },
+];
+---
+
+<Layout
+  lang={lang}
+  title={copy.meta.title}
+  description={copy.meta.description}
+  ogTitle={copy.meta.ogTitle}
+  ogDescription={copy.meta.ogDescription}
+  ogImage="/og-image.png"
+>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href={homeHref} class="brand" aria-label="Versalo home">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#007A5A" />
+          <path
+            d="M9 11L16 22L23 11"
+            stroke="#FFFFFF"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Versalo</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#benefits" class="nav-link">{copy.nav.benefits}</a>
+        <a href="#pricing" class="nav-link">{copy.nav.pricing}</a>
+
+        <div class="lang-picker">
+          <svg
+            class="globe-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+            <path
+              d="M3.5 9.5H20.5M3.5 14.5H20.5M12 3C14.5 5.6 15.8 8.7 15.8 12C15.8 15.3 14.5 18.4 12 21C9.5 18.4 8.2 15.3 8.2 12C8.2 8.7 9.5 5.6 12 3Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+          </svg>
+          <label for="lang-switcher" class="sr-only">Language</label>
+          <select id="lang-switcher" aria-label="Language">
+            {
+              languageOptions.map((opt) => (
+                <option value={opt.href} selected={opt.code === lang}>
+                  {opt.label}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+
+        <a href="#signup" class="nav-cta">{copy.nav.cta}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <Hero
+      eyebrow={copy.hero.eyebrow}
+      headline={copy.hero.headline}
+      subheadline={copy.hero.subheadline}
+      primaryCta={copy.hero.primaryCta}
+      secondaryCta={copy.hero.secondaryCta}
+      metaText={copy.hero.metaText}
+      previews={previewLocales}
+      defaultCode={defaultCode}
+    />
+
+    <Benefits
+      kicker={copy.benefits.kicker}
+      heading={copy.benefits.heading}
+      items={copy.benefits.items}
+    />
+
+    <Pricing
+      kicker={copy.pricing.kicker}
+      heading={copy.pricing.heading}
+      plan={copy.pricing.plan}
+    />
+
+    <SignupForm
+      kicker={copy.signup.kicker}
+      heading={copy.signup.heading}
+      subheading={copy.signup.subheading}
+      nameLabel={copy.signup.nameLabel}
+      namePlaceholder={copy.signup.namePlaceholder}
+      nameError={copy.signup.nameError}
+      emailLabel={copy.signup.emailLabel}
+      emailPlaceholder={copy.signup.emailPlaceholder}
+      emailError={copy.signup.emailError}
+      submitLabel={copy.signup.submitLabel}
+      successMessage={copy.signup.successMessage}
+    />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>{copy.footer.brand}</strong></p>
+      <p>{copy.footer.tagline}</p>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var switcher = document.getElementById('lang-switcher');
+      if (!switcher) return;
+      switcher.addEventListener('change', function () {
+        if (switcher.value) {
+          window.location.href = switcher.value;
+        }
+      });
+    })();
+  </script>
+</Layout>
+
+<style>
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-block: 14px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-link {
+    display: none;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+  }
+
+  .lang-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: #ffffff;
+    color: var(--ink-muted);
+  }
+
+  .globe-icon {
+    flex-shrink: 0;
+  }
+
+  .lang-picker select {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    padding-right: 2px;
+    outline: none;
+  }
+
+  .nav-cta {
+    text-decoration: none;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 8px 13px;
+    border-radius: var(--radius);
+    white-space: nowrap;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent-hover);
+  }
+
+  @media (min-width: 640px) {
+    .nav-link {
+      display: inline-block;
+    }
+
+    .header-nav {
+      gap: 20px;
+    }
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: 24px;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .footer-inner p {
+    margin: 0;
+  }
+</style>
